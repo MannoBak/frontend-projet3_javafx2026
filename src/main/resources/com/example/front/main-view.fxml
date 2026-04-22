@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<TabPane xmlns="http://javafx.com/javafx/21"
+         xmlns:fx="http://javafx.com/fxml"
+         fx:controller="com.example.front.controller.MainController"
+         style="-fx-background-color: transparent;">
+
+    <tabs>
+
+        <!-- ============================= -->
+        <!--  ÉTUDIANTS -->
+        <!-- ============================= -->
+        <Tab text="Étudiants" closable="false">
+            <BorderPane styleClass="card">
+
+                <top>
+                    <VBox spacing="16">
+                        <padding>
+                            <Insets top="4" right="4" bottom="4" left="4"/>
+                        </padding>
+
+                        <!-- Formulaire d'ajout -->
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <TextField fx:id="tfFirstName" promptText="Prénom" prefWidth="200"/>
+                            <TextField fx:id="tfLastName" promptText="Nom" prefWidth="200"/>
+                            <TextField fx:id="tfEmail" promptText="Email" prefWidth="280"/>
+                        </HBox>
+
+                        <!-- Boutons d'action -->
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <Button text="➕ Ajouter" onAction="#onAddStudent"/>
+                            <Button text="✏️ Modifier" onAction="#onUpdateStudent"/>
+                            <Button text="🔄 Rafraîchir" onAction="#onRefreshStudents" styleClass="btn-secondary"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label text="Étudiants" style="-fx-font-size: 16px; -fx-font-weight: 900; -fx-text-fill: #334155;"/>
+                        </HBox>
+                    </VBox>
+                </top>
+
+                <center>
+                    <VBox>
+                        <padding>
+                            <Insets top="16" right="0" bottom="0" left="0"/>
+                        </padding>
+                        <TableView fx:id="tblStudents" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colStudentId" text="ID" prefWidth="70"/>
+                                <TableColumn fx:id="colFirstName" text="Prénom" prefWidth="180"/>
+                                <TableColumn fx:id="colLastName" text="Nom" prefWidth="180"/>
+                                <TableColumn fx:id="colEmail" text="Email" prefWidth="340"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </center>
+
+                <bottom>
+                    <HBox spacing="16" alignment="CENTER_LEFT">
+                        <padding>
+                            <Insets top="16" right="4" bottom="4" left="4"/>
+                        </padding>
+                        <Button text="🗑️ Supprimer sélection"
+                                onAction="#onDeleteStudent"
+                                styleClass="btn-danger"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblStatus"/>
+                    </HBox>
+                </bottom>
+
+            </BorderPane>
+        </Tab>
+
+        <!-- ============================= -->
+        <!--  COURS -->
+        <!-- ============================= -->
+        <Tab text="Cours" closable="false">
+            <BorderPane styleClass="card">
+
+                <top>
+                    <VBox spacing="16">
+                        <padding>
+                            <Insets top="4" right="4" bottom="4" left="4"/>
+                        </padding>
+
+                        <!-- Formulaire de cours -->
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <TextField fx:id="tfCourseTitle" promptText="Titre du cours" prefWidth="240"/>
+                            <TextField fx:id="tfCourseDesc" promptText="Description" prefWidth="340"/>
+                            <TextField fx:id="tfCourseCredits" promptText="Crédits" prefWidth="120"/>
+                        </HBox>
+
+                        <!-- Boutons d'action -->
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <Button text="➕ Créer" onAction="#onAddCourse"/>
+                            <Button text="✏️ Modifier" onAction="#onUpdateCourse"/>
+                            <Button text="🔄 Rafraîchir" onAction="#onRefreshCourses" styleClass="btn-secondary"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label text="Cours disponibles" style="-fx-font-size: 16px; -fx-font-weight: 900; -fx-text-fill: #334155;"/>
+                        </HBox>
+                    </VBox>
+                </top>
+
+                <center>
+                    <VBox>
+                        <padding>
+                            <Insets top="16" right="0" bottom="0" left="0"/>
+                        </padding>
+                        <TableView fx:id="tblCourses" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colCourseId" text="ID" prefWidth="70"/>
+                                <TableColumn fx:id="colCourseTitle" text="Titre" prefWidth="400"/>
+                                <TableColumn fx:id="colCourseCredits" text="Crédits" prefWidth="120"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </center>
+
+                <bottom>
+                    <HBox spacing="16" alignment="CENTER_LEFT">
+                        <padding>
+                            <Insets top="16" right="4" bottom="4" left="4"/>
+                        </padding>
+                        <Button text="🗑️ Supprimer sélection"
+                                onAction="#onDeleteCourse"
+                                styleClass="btn-danger"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="" style="-fx-font-size: 13px; -fx-font-weight: 700; -fx-text-fill: #64748b;"/>
+                    </HBox>
+                </bottom>
+
+            </BorderPane>
+        </Tab>
+
+        <!-- ============================= -->
+        <!--  INSCRIPTIONS -->
+        <!-- ============================= -->
+        <Tab text="Inscriptions" closable="false">
+            <BorderPane styleClass="card">
+
+                <top>
+                    <VBox spacing="16">
+                        <padding>
+                            <Insets top="4" right="4" bottom="4" left="4"/>
+                        </padding>
+
+                        <!-- Sélection étudiant/cours -->
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <ComboBox fx:id="cbStudents" promptText="Sélectionner un étudiant" prefWidth="300"/>
+                            <ComboBox fx:id="cbCourses" promptText="Sélectionner un cours" prefWidth="300"/>
+                            <Button text="✅ Inscrire" onAction="#onEnroll"/>
+                        </HBox>
+
+                        <!-- Options d'affichage -->
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <Button text="📋 Toutes les inscriptions" onAction="#onLoadAllEnrollments" styleClass="btn-secondary"/>
+                            <Button text="👤 Inscriptions de l'étudiant" onAction="#onLoadStudentEnrollments" styleClass="btn-secondary"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label text="Gestion des inscriptions" style="-fx-font-size: 16px; -fx-font-weight: 900; -fx-text-fill: #334155;"/>
+                        </HBox>
+                    </VBox>
+                </top>
+
+                <center>
+                    <VBox>
+                        <padding>
+                            <Insets top="16" right="0" bottom="0" left="0"/>
+                        </padding>
+                        <TableView fx:id="tblEnrollments" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colEnrollId" text="ID" prefWidth="70"/>
+                                <TableColumn fx:id="colEnrollStudent" text="Étudiant" prefWidth="300"/>
+                                <TableColumn fx:id="colEnrollCourse" text="Cours" prefWidth="360"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </center>
+
+                <bottom>
+                    <HBox spacing="16" alignment="CENTER_LEFT">
+                        <padding>
+                            <Insets top="16" right="4" bottom="4" left="4"/>
+                        </padding>
+                        <Button text="❌ Annuler inscription" onAction="#onDeleteEnrollment" styleClass="btn-danger"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblEnrollStatus"/>
+                    </HBox>
+                </bottom>
+
+            </BorderPane>
+        </Tab>
+
+    </tabs>
+
+</TabPane>
